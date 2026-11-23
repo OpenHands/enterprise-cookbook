@@ -5,6 +5,19 @@ live inside the sandbox containers. This example copies them out of every
 sandbox on the host with `docker cp`, for a backup, an audit, or to hand the
 work to another tool.
 
+## How It Works
+
+The script lists every container named `oh-agent-server-*` with `docker ps -a`,
+so it finds every user's sandboxes, both running and paused. It then copies
+`/workspace/project` out of each one with `docker cp`, which works on stopped
+containers too. It talks to the Docker daemon directly, so it needs no OpenHands
+API key.
+
+## Prerequisites
+
+- Access to the Docker daemon on the Docker Compose host: run on the host itself
+  as a user who can run `docker`, or set `DOCKER_HOST` to point at it.
+
 ## Where the Workspace Files Live
 
 - **Inside each sandbox container.** Each sandbox is a container named
@@ -23,8 +36,6 @@ work to another tool.
 
 ## Run It
 
-Run this on the Docker host, or with a `DOCKER_HOST` that points at its daemon:
-
 ```bash
 ./fetch_with_docker.sh ./workspaces
 ```
@@ -35,9 +46,8 @@ Run this on the Docker host, or with a `DOCKER_HOST` that points at its daemon:
 Copied 2 workspace(s) to ./workspaces
 ```
 
-Each sandbox's files land in `./workspaces/<sandbox_id>/`. It copies every
-user's sandboxes, including paused ones, and needs no OpenHands API key. Running
-it again refreshes the same folders.
+Each sandbox's files land in `./workspaces/<sandbox_id>/`. Running it again
+refreshes the same folders.
 
 ```bash fetch_with_docker.sh
 #!/usr/bin/env bash
@@ -80,3 +90,14 @@ echo "Copied $copied workspace(s) to $OUTPUT_DIR"
 > [!WARNING]
 > Treat the copy as sensitive. It includes each repository's `.git` folder, whose
 > `config` can hold the token the repository was cloned with.
+
+## Related
+
+<!-- docs:cards -->
+
+- [Docker Compose Deployment](https://docs.openhands.dev/enterprise/docker-compose) - Installing OpenHands Enterprise with Docker Compose
+- [Conversations and Sandboxes](https://docs.openhands.dev/enterprise/conversations-and-sandboxes) - How conversations share sandboxes, and sandbox status states
+- [`start-sandbox`](../start-sandbox/) - Start a sandbox and run commands in it through the API
+- [`archive-sandbox`](../archive-sandbox/) - Delete conversations to free sandbox storage
+
+<!-- /docs:cards -->
