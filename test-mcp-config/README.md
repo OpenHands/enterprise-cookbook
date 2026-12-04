@@ -37,14 +37,14 @@ connection is the *expected* outcome of validating user input, not a server
 error:
 
 ```json
-{"ok": true,  "tools": ["..."], "tool_result": null}
+{"ok": true,  "tools": ["..."]}
 {"ok": false, "error": "Client failed to connect: ...", "error_kind": "connection"}
 ```
 
-`error_kind` is one of `timeout`, `connection`, or `unknown`. Note that HTTP
-status failures (e.g. a `401` from a bad token) currently come back as
-`unknown` with the status in the `error` text, so read `error` — not just
-`error_kind` — when triaging auth problems.
+`error_kind` is one of `timeout`, `connection`, or `unknown`. Read `error` for
+the details available to the agent-server. An upstream HTTP error can appear as
+`unknown` with a generic MCP error message, so check the provider's response
+or logs if you need the upstream HTTP status.
 
 ## Auth
 
@@ -132,7 +132,28 @@ python test_mcp_config.py --from-settings --server jira --server figma
 
 By default the script creates a sandbox, runs the tests, and deletes the
 sandbox. Pass `--keep` (or `--sandbox-id`) to leave it running. The process
-exits non-zero if any server fails, so it is CI-friendly.
+exits non-zero when any server has `ok: false`.
+
+### Verify a tool invocation
+
+Pick a read-only tool that checks the permission your conversation needs. For
+example, Cloudbrowser advertises `list_browsers` during discovery and checks
+workspace access when the tool runs. Test the call with `{"limit": 1}` and a
+token scoped to `browsers:read`. [Cloudbrowser API token guide](https://cloudbrowser.tv/docs/api-tokens)
+
+With `--tool-call`, a server can still have `ok: true` and return
+`tool_result.is_error: true`. For example, this happens when the requested tool
+name is missing from the catalog. The script prints `tool_call -> ERROR` and
+counts the server as connected. If CI requires a successful tool call, save
+the raw `POST /api/mcp/test` response as `response.json` and check both fields.
+
+```bash
+jq -e '.ok == true and .tool_result.is_error == false' response.json
+```
+
+Some providers return application errors inside `tool_result.text` with the
+MCP error flag unset. Check that the text contains the result you expect from
+the tool, such as a browser list.
 
 ## Example Output
 
@@ -165,10 +186,6 @@ Deleting sandbox 2092i4jTpja41kRuzNcLIJ ...
 
 ## Notes & Limitations
 
-- **Credentials checked only on tool invocation.** Some servers connect and
-  list tools fine with a bad token, and only fail when a tool runs. Pass
-  `--tool-call <read-only-tool>` to exercise those credentials; the outcome is
-  reported under `tool_result` and does **not** change `ok`.
 - **Plaintext secrets.** This example sends whatever token/headers you pass, in
   plaintext, to the sandbox you control. (The web UI's "edit" flow round-trips
   *encrypted* stored secrets to the same endpoint; that cross-cipher path is a
