@@ -1,0 +1,42 @@
+{
+  "name": "pr-triage-factory",
+  "version": "0.1.0",
+  "description": "Keeps a repository's pull request queue healthy",
+  "factory": {
+    "schema_version": "openhands.factory.plugin.v1",
+    "inputs_schema": {
+      "type": "object",
+      "required": ["repository"],
+      "additionalProperties": false,
+      "properties": {
+        "repository": {
+          "type": "string",
+          "description": "The repository to watch, as owner/repo"
+        },
+        "stale_days": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 14,
+          "description": "Days without an update before a pull request counts as stale"
+        }
+      }
+    },
+    "automations": [
+      {
+        "id": "stale-prs",
+        "plugin": {"repo_path": "factory-spec/members/stale-prs"},
+        "config_template": {
+          "repository": "{{ inputs.repository }}",
+          "stale_days": "{{ inputs.stale_days }}"
+        },
+        "trigger": {"type": "cron", "schedule": "0 9 * * 1-5", "timezone": "UTC"}
+      },
+      {
+        "id": "new-pr-digest",
+        "plugin": {"repo_path": "factory-spec/members/new-pr-digest"},
+        "config_template": {"repository": "{{ inputs.repository }}"},
+        "trigger": {"type": "cron", "schedule": "0 */4 * * *", "timezone": "UTC"}
+      }
+    ]
+  }
+}

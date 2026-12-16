@@ -1,0 +1,18 @@
+{
+  "name": "stale-prs",
+  "version": "0.1.0",
+  "description": "Report pull requests with no recent update",
+  "automation": {
+    "schema_version": "openhands.automation.plugin.v1",
+    "entrypoint": {"runner": "script", "command": "python3 scripts/main.py"},
+    "config_schema": {
+      "type": "object",
+      "required": ["repository"],
+      "additionalProperties": false,
+      "properties": {
+        "repository": {"type": "string"},
+        "stale_days": {"type": "integer", "minimum": 1, "default": 14}
+      }
+    }
+  }
+}
