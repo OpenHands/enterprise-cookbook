@@ -18,6 +18,8 @@ categories:
       description: Create, attach to, and tear down sandboxes.
     - name: Conversation monitoring & reacting
       description: Observe conversations and react to their state.
+    - name: Workflow Performance
+      description: Measure and improve OpenHands workflows.
     - name: Secrets & authentication
       description: Inject credentials and manage identity.
     - name: Onboarding & org admin
