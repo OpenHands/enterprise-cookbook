@@ -81,8 +81,7 @@ def print_record(runs: list[dict[str, str]], pr: dict) -> None:
         trace_ref = run.get("trace_ref")
         trace = f", trace {trace_ref}" if trace_ref else ""
         print(
-            f"Run: {run['run_id']} {run['status']} "
-            f"(conversation {conversation}{trace})"
+            f"Run: {run['run_id']} {run['status']} (conversation {conversation}{trace})"
         )
 
 
