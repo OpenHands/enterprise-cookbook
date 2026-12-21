@@ -1,31 +1,45 @@
 # Measure Software Delivery
 
-As you expand your OpenHands automations, measure what ships, how long it takes, what inference costs, and where people need to step in. Follow one issue from an implementation run through review, CI, and merge. The runnable example uses GitHub, and you can collect the same measurements with your team's code host, CI system, and observability tools.
+Start in Factory Overview to see how your OpenHands automations are running. Then follow one issue through implementation, review, CI, and merge to measure what shipped, how long it took, and what it cost. The runnable example uses GitHub. You can collect the same measurements with your own code host, CI system, and observability tools.
+
+## Start in Factory Overview
+
+In Agent Canvas, open **Factories**, select the factory that contains your workflow, and open **Overview**. When Factory Dashboards is available and enabled, you can use these views.
+
+![Factory Overview with all-time automation run metrics and a seven-day chart of completed and failed runs](https://github.com/user-attachments/assets/eda056e5-8ffb-46d3-8b69-70ccff1dac71)
+
+*Factory Overview shows all-time run totals above the seven-day Runs per day chart.*
+
+| View | What It Shows |
+| --- | --- |
+| Built-in summary cards | Total, completed, and failed automation runs, plus the success rate across the factory. The cards summarize run history. |
+| **Runs per day** | Daily completed and failed automation run counts. In the initial release, the chart covers the last seven days. Use it to spot a spike or drop, then open an automation's **Activity Log** to inspect individual attempts. |
+| Factory metric cards | Metrics configured for the factory, such as **Merged PRs** backed by verified merge outcomes. Cards labeled **Sample data** illustrate examples such as time to merge and cost per merged PR. |
+
+Use **Edit layout** to choose and arrange cards. A completed run is an automation status. For delivery metrics, verify the underlying PR and its outcome in your code host. [Factory Overview](https://github.com/OpenHands/OpenHands/pull/20798) · [Factory metric cards](https://github.com/OpenHands/OpenHands/pull/20850)
 
 ## Choose What to Measure
 
-Choose metrics that help you make a decision about the workflow. To compare two model profiles, measure cost and elapsed time alongside the same quality check. To see how the workflow performs after rollout, track what ships and where people intervene. This example uses four characteristics.
+Pick metrics that inform a workflow decision. To compare two model profiles, look at cost and elapsed time alongside the same acceptance check. To assess a rollout, track what ships, what passes review, and where people intervene.
 
 | Characteristic | What to Measure | Where to Get It |
 | --- | --- | --- |
-| Delivery | Whether the PR merged, closed without merging, or stayed open. Record when the work started and when it merged. | OpenHands Activity Log for the run start. Your code host for the PR lifecycle. |
-| Quality | Whether the required CI checks passed and whether a reviewer requested changes. Record the commit that CI checked. | Code-host or CI checks and review history. Use a project-specific test or review rubric if you need a stronger quality signal. |
-| Cost | Reported inference spend across implementation, review, and QA runs. Include failed attempts and retries that belonged to the work item. | OpenHands Activity Log exports. Use [Conversation Metrics](../conversation-metrics/) for token usage and available per-conversation details. |
-| Human involvement | Observable actions such as requesting changes, pushing a fix, or merging the PR. | Code-host review and commit history. Use the OpenHands conversation when you need to inspect a human intervention during the run. |
+| Run activity | Total, completed, and failed automation runs and the success rate. | Factory Overview for the rollup and Activity Log for individual attempts. |
+| Delivery | Whether the PR merged, closed without merging, or stayed open. Record when work started and when it merged. | Activity Log for the run start and your code host for the PR lifecycle. |
+| Quality | Whether required CI checks passed and whether a reviewer requested changes. Record the commit that CI checked. | Code-host or CI checks and review history. Add a project-specific test or rubric when needed. |
+| Cost | Reported inference spend across implementation, review, and QA runs, including failed attempts and retries. | Activity Log exports. See [Conversation Metrics](../conversation-metrics/) for token usage and per-conversation details. |
+| Human involvement | Observable actions such as requesting changes, pushing a fix, or merging a PR. | Code-host review and commit history. Use the OpenHands conversation to inspect interventions during a run. |
 
 ## How It Works
 
-Collect the run and outcome records as the work happens. Use the OpenHands conversation or a trace when you need to understand a specific run, such as why a retry took longer.
+Use Factory Overview to spot a change in run activity. Collect the run and PR records for the issue as the work happens. Open a conversation or trace when you need to explain a result, such as why a retry took longer.
 
 ```mermaid
 flowchart LR
-    O["OpenHands<br/>Runs, status, and inference cost"]
-    G["Code host and CI<br/>PR events, reviews, checks, and merge state"]
-    R["Delivery record<br/>One issue with linked PRs and runs"]
-    T["OpenHands conversation or trace backend<br/>Model calls, tools, and errors"]
-    O --> R
-    G --> R
-    R -.->|Investigate a run| T
+    F["Factory Overview<br/>Automation run activity"] --> A["Activity Log<br/>Attempts, timing, and inference cost"]
+    A --> R["Delivery record<br/>One issue with linked PRs and runs"]
+    G["Code host and CI<br/>PR events, reviews, checks, and merge state"] --> R
+    R -.->|Investigate a run| T["OpenHands conversation or trace backend"]
 ```
 
 ## Map the Records to Your Tools
@@ -71,7 +85,7 @@ Run: sample-run-3 COMPLETED (conversation sample-conversation-3, trace sample-tr
 
 ### 1. Start With One Issue
 
-Choose a small issue with a clear acceptance check. For example, ask the agent to fix a pagination bug and verify the fix with a regression test. Start the implementation automation. In Agent Canvas, open the automation's Activity Log and record the run start, its status, and the linked conversation or run logs.
+Choose a small issue with a clear acceptance check. For example, ask the agent to fix a pagination bug and verify the fix with a regression test. Start the implementation automation. From the factory's **Automations** tab, open that automation's **Activity Log** and note its run ID, start time, and status.
 
 When the agent opens a PR, verify the PR in GitHub and record the repository, PR number, and head commit. Keep the issue link and the producing run with the PR. Match records using the repository and PR number, then record the head commit associated with each review or check. Use the Activity Log’s run ID to identify an attempt and its conversation ID to find the agent session.
 
@@ -108,7 +122,7 @@ The sample reports 42 minutes of elapsed time from the first implementation star
 Compare two models on the same issue and regression check. Use two [Agent Profiles](https://docs.openhands.dev/enterprise/agent-profiles) with identical settings except for the LLM Profile. Select different models and hold reasoning effort and other model options constant where both support them. Record any option you cannot match.
 
 1. Pin the issue text, base commit, agent instructions, skill revision, sandbox image, and time and tool limits. Choose the acceptance check before running either model.
-2. In Agent Canvas, start each trial in a fresh conversation and isolated workspace at the pinned base commit. Alternate the profiles for three trials each. Verify the effective model and keep the trial changes on test branches.
+2. In Agent Canvas, start each trial in a fresh conversation and isolated workspace at the pinned base commit. Alternate the profiles for three trials each. Verify the effective model and keep the trial changes on test branches. Record the trial results separately from the factory's automation rollup.
 3. Run the same acceptance check on every trial's output. Keep timeouts, failed attempts, and runs that produced no patch in the trial count. Record the profile, run or conversation ID, output commit if available, pass or fail, elapsed time, and reported inference cost. Save a trace link when you have one. Use one cost source for both profiles. For Canvas trials, use [Conversation Metrics](../conversation-metrics/). For automation trials, use the Activity Log cost for each run.
 4. Compare pass counts and median elapsed time across all trials. Compare median inference cost when both profiles have complete cost coverage. Inspect a failed or unusually expensive trial to understand the difference.
 
@@ -121,9 +135,11 @@ In this illustrative comparison, Profile B had a lower median cost and failed th
 
 ## Repeat Across a Workflow
 
-Once the manual record works, use automation history to collect terminal attempts and GitHub events or API reads to update PR outcomes. Use the repository and PR number to associate provider events with the right PR, and retain the head commit with each review or check. Deduplicate deliveries and store an attempt once. If you use a [finish callback](../finish-callback/) for faster updates, reconcile against run history so attempts that end early are included.
+Use Factory Overview for routine run monitoring. For workflow totals tied to delivery, collect terminal attempts from automation history and update PR outcomes using code-host events or API reads. Use the repository and PR number to associate provider events with the right PR, and retain the head commit with each review or check. Deduplicate deliveries and store an attempt once. If you use a [finish callback](../finish-callback/) for faster updates, reconcile against run history so attempts that end early are included.
 
 For a weekly cost-per-merged-PR report, choose a cohort of issues that started in the same period and give each the same time to merge. Sum their reported inference costs, including failed and abandoned work. Divide by the number of distinct linked PRs that merged within that window. Count each merged PR once, including when a single issue produces several PRs. Show the number of merged PRs and the number of attempts with usable cost data. With incomplete cost coverage, show the observed spend and defer the full-cohort ratio. For a review-only report, divide by reviews accepted under your rubric. Keep compute costs separate if you have a source for them.
+
+If your factory supports live metric cards, start with **Merged PRs**. Record a verified merge outcome once per distinct PR and configure the card to count those outcomes. Check the count against your code host for the same scope and period before using it for reporting. [Factory metric cards](https://github.com/OpenHands/OpenHands/pull/20850)
 
 ### Measure the Outcomes MSCI Reported
 
@@ -137,7 +153,7 @@ Use the reported results as a reference. The last column gives measurement defin
 | Written feedback coverage | Rose from 24% to 97.5%. | Count distinct eligible PRs with at least one written review, general review comment, or inline finding under your feedback rule. Divide by all eligible PRs in the cohort and count each PR once. |
 | Time to merge | PRs with no merge-blocking findings reached merge 19% faster than the pre-rollout baseline. | Compare median open-to-merge time across eligible merged PRs in both periods. Use review summaries to report a separate breakdown by blocker status where you have coverage. If the baseline lacks those labels, show a no-blocker rollout comparison as a comparison between differently selected groups, with both cohort sizes. |
 | Monthly merge volume | Rose 37% versus the selected baseline. | Group distinct merged PRs by provider merge timestamp and calendar month. Compare the monthly counts over the same repository scope and use complete months. |
-| Merge-blocking findings | Estimated about 600 before merge, based on 252 findings in a sample of 865 reviews. | Apply a blocker rubric to review summaries and verify the findings against the PR. Deduplicate findings reported in multiple passes. To estimate the total from a sample, divide distinct findings by the number of PRs sampled, then multiply by the number of eligible PRs in that population. Report the sample size and label the result as an estimate. |
+| Merge-blocking findings | Estimated about 600 before merge, based on 252 findings in a sample of 865 reviews. | Apply a blocker rubric to review summaries and verify the findings against the PR. Deduplicate findings reported in multiple passes. To estimate the total from a sample of posted reviews, divide distinct findings by the number of reviews sampled, then multiply by the number of posted reviews in the population. Report the sample size and label the result as an estimate. |
 | Review capacity | Estimated about 3,300 hours of equivalent review capacity using 30 minutes per pass. | Count completed review and re-review passes using stable run or review IDs. Multiply by an explicit human-time assumption per pass. Report this as estimated equivalent capacity. Use run-cost records to measure inference spend in dollars. |
 
 For example, if your PR event occurred at 09:18 and the first written review appeared at 09:25, record seven minutes of review turnaround and one PR with feedback. If the PR opened at 09:18 and merged at 09:42, record 24 minutes from PR open to merge and one merge in that calendar month. Collect the same fields for each eligible PR before comparing periods.
