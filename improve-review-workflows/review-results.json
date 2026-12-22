@@ -11,7 +11,8 @@
       "case": "merged-102",
       "suggestions": [
         {"outcome": "not_incorporated"},
-        {"outcome": "not_actionable", "reason": "repository_convention"}
+        {"outcome": "not_actionable", "reason": "repository_convention"},
+        {"outcome": "not_actionable", "reason": "duplicate_feedback"}
       ]
     }
   ],

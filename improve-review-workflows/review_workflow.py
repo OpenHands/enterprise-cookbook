@@ -1,7 +1,8 @@
-"""Summarize adjudicated PR reviews and compare two skill revisions offline."""
+"""Summarize scored PR reviews and compare two skill revisions offline."""
 
 import argparse
 import json
+from collections import defaultdict
 from pathlib import Path
 
 
@@ -13,7 +14,7 @@ def report(results: dict) -> bool:
         raise ValueError("Case IDs must be unique across both cohorts.")
 
     actionable = incorporated = 0
-    convention_cases = []
+    cases_by_reason: dict[str, list[str]] = defaultdict(list)
     for review in merged:
         for suggestion in review["suggestions"]:
             match suggestion["outcome"]:
@@ -23,8 +24,8 @@ def report(results: dict) -> bool:
                 case "not_incorporated":
                     actionable += 1
                 case "not_actionable":
-                    if suggestion.get("reason") == "repository_convention":
-                        convention_cases.append(review["case"])
+                    reason = suggestion.get("reason") or "unspecified"
+                    cases_by_reason[reason].append(review["case"])
                 case other:
                     raise ValueError(f"Unknown suggestion outcome: {other}")
 
@@ -56,8 +57,14 @@ def report(results: dict) -> bool:
     print(f"Merged PRs scored: {len(merged)}")
     uptake = f"{incorporated}/{actionable}" if actionable else "n/a (0 actionable)"
     print(f"Actionable suggestions incorporated: {uptake}")
-    cases = ", ".join(sorted(set(convention_cases))) or "none"
-    print(f"Unsupported convention comments: {len(convention_cases)} ({cases})")
+    print(
+        "Unsupported comments by reason:"
+        if cases_by_reason
+        else "Unsupported comments: none"
+    )
+    for reason, reason_cases in sorted(cases_by_reason.items()):
+        cases = ", ".join(sorted(set(reason_cases)))
+        print(f"  {reason}: {len(reason_cases)} ({cases})")
     print(f"Held-out PRs scored: {len(held_out)}")
     for revision in unsupported:
         blockers = f"{found[revision]}/{expected_total}" if expected_total else "n/a"
