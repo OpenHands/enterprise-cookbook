@@ -259,6 +259,7 @@ icon: shield-halved
 | `description` | Yes | Subtitle under the page title, and overview card text | One sentence saying what the example does. Start with a verb, not "This example". |
 | `category` | Yes | Sidebar group and overview section | One of the categories in [`cookbook.yaml`](./cookbook.yaml) |
 | `icon` | No | Sidebar and card icon | A [Font Awesome](https://fontawesome.com/search?ic=free) icon name that no other example in the category uses |
+| `order` | No | Sidebar and overview card order within the category | Integer in ascending order, default 0. Examples with the same order sort by directory name. |
 
 Other keys fail the build.
 

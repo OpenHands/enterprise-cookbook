@@ -221,6 +221,25 @@ test('writeToDocs: pages, index, nav after Enterprise, idempotent', async () => 
   assert.equal(fs.readFileSync(path.join(docs, 'docs.json'), 'utf8'), before);
 });
 
+test('writeToDocs: example order applies to sidebar and overview cards', async () => {
+  const root = makeRepo({
+    'a-demo/example.yaml': meta('A demo') + 'order: 1\n',
+    'a-demo/README.md': '# A\n',
+    'b-demo/example.yaml': meta('B demo'),
+    'b-demo/README.md': '# B\n',
+    'c-demo/example.yaml': meta('C demo'),
+    'c-demo/README.md': '# C\n',
+  });
+  const docs = makeDocs();
+  await writeToDocs(root, docs);
+
+  const {pages} = readJson(path.join(docs, 'docs.json')).navigation.tabs[2].groups[1];
+  assert.deepEqual(pages, ['cookbook/b-demo', 'cookbook/c-demo', 'cookbook/a-demo']);
+  const index = fs.readFileSync(path.join(docs, 'cookbook/index.mdx'), 'utf8');
+  assert.ok(index.indexOf('title="B demo"') < index.indexOf('title="C demo"'));
+  assert.ok(index.indexOf('title="C demo"') < index.indexOf('title="A demo"'));
+});
+
 test('writeToDocs: renaming the tab replaces it in place', async () => {
   const root = makeRepo({'demo/example.yaml': meta(), 'demo/README.md': '# D\n'});
   const docs = makeDocs();
