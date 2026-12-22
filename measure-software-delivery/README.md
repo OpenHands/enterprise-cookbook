@@ -4,7 +4,7 @@ Start in Factory Overview to see how your OpenHands automations are running. The
 
 ## Start in Factory Overview
 
-In Agent Canvas, open **Factories**, select the factory that contains your workflow, and open **Overview**. When Factory Dashboards is available and enabled, you can use these views.
+Factory Dashboards is in beta. On Enterprise, your license must include Factory Dashboards and a Super Admin must enable both **Factories** and **Factory Dashboards** in **Instance Settings**. In Agent Canvas, open **Factories**, select your factory, and open **Overview**. If Overview is unavailable, start from each automation's **Activity Log** and follow the same delivery-record steps. [Enterprise dashboard availability](https://docs.openhands.dev/enterprise/release-notes/0.143.0)
 
 ![Factory Overview with all-time automation run metrics and a seven-day chart of completed and failed runs](https://github.com/user-attachments/assets/eda056e5-8ffb-46d3-8b69-70ccff1dac71)
 
@@ -16,7 +16,9 @@ In Agent Canvas, open **Factories**, select the factory that contains your workf
 | **Runs per day** | Daily completed and failed automation run counts. In the initial release, the chart covers the last seven days. Use it to spot a spike or drop, then open an automation's **Activity Log** to inspect individual attempts. |
 | Factory metric cards | Metrics configured for the factory, such as **Merged PRs** backed by verified merge outcomes. Cards labeled **Sample data** illustrate examples such as time to merge and cost per merged PR. |
 
-Use **Edit layout** to choose and arrange cards. A completed run is an automation status. For delivery metrics, verify the underlying PR and its outcome in your code host. [Factory Overview](https://github.com/OpenHands/OpenHands/pull/20798) · [Factory metric cards](https://github.com/OpenHands/OpenHands/pull/20850)
+Use **Edit layout** to choose and arrange cards. Canvas 1.58.0 adds time-series charts and table cards for configured factory outcomes on compatible backends. The factory's workflow supplies the outcome data behind those cards. [Canvas 1.58.0 release notes](https://github.com/OpenHands/OpenHands/releases/tag/v1.58.0)
+
+A completed run is an automation status. For delivery metrics, verify the underlying PR and its outcome in your code host. [Factory Overview](https://github.com/OpenHands/OpenHands/pull/20798) · [Factory metric cards](https://github.com/OpenHands/OpenHands/pull/20850)
 
 ## Choose What to Measure
 
