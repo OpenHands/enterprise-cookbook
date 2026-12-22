@@ -47,7 +47,7 @@ This example's gate is for a change aimed at reducing unsupported comments. It r
 
 ### 1. Collect Existing Reviews
 
-In Agent Canvas, use **Runs per day** in your factory's **Overview** to spot changes in completed or failed automation runs. Use those counts to monitor whether the reviewer runs. Measure whether its feedback helped by scoring suggestions against developer replies and the merged patch. Open the review automation's **Activity Log** and select a small batch of completed reviews tied to merged PRs. If your [OpenHands review workflow](https://docs.openhands.dev/openhands/usage/use-cases/code-review) runs in GitHub Actions, start with the workflow run and the corresponding PR.
+In Agent Canvas, open the review automation's **Activity Log** and select a small batch of completed reviews tied to merged PRs. If the Factory Dashboards beta is enabled, use **Runs per day** in your factory's **Overview** to spot changes in completed or failed automation runs. Those counts show whether the reviewer ran. Measure whether its feedback helped by scoring suggestions against developer replies and the merged patch. If your [OpenHands review workflow](https://docs.openhands.dev/openhands/usage/use-cases/code-review) runs in GitHub Actions, start with the workflow run and the corresponding PR.
 
 When a review finishes, record the PR, reviewed commit, skill revision, and OpenHands conversation ID. Add a trace ID if you export traces. After merge, collect the evidence below and attach the scores to the same record.
 
@@ -115,7 +115,7 @@ Once a candidate passes and you adopt it, track suggestion uptake and unsupporte
 
 ### Show an Outcome in Factory Overview
 
-If your factory supports live metric cards, configure an **Actionable suggestions incorporated** count from your post-merge scoring job. Emit the verified count once per scored PR in your reporting cohort, and retain the actionable total and number of PRs scored for the same period. For example, this recipe's fixture produces one incorporated suggestion out of two actionable suggestions across two merged PRs. Use the counts together to report uptake. If you group scores by scoring date, a PR can contribute to this card after the day its review run appears in **Runs per day**. [Factory metric cards](https://github.com/OpenHands/OpenHands/pull/20850)
+If your factory supports live metric cards, configure an **Actionable suggestions incorporated** count from your post-merge scoring job. Emit the verified count once per scored PR in your reporting cohort, and retain the actionable total and number of PRs scored for the same period. For example, this recipe's fixture produces one incorporated suggestion out of two actionable suggestions across two merged PRs. Use the counts together to report uptake. If your Canvas version and backend support time-series cards, chart the scored outcomes by day. A PR contributes to that chart on its scoring date, which can be later than its review run date in **Runs per day**. [Factory metric cards](https://github.com/OpenHands/OpenHands/pull/20850) · [Canvas 1.58.0 release notes](https://github.com/OpenHands/OpenHands/releases/tag/v1.58.0)
 
 ### Reuse Approved Examples for Fine-Tuning
 
