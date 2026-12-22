@@ -50,6 +50,7 @@ Measure and improve OpenHands workflows.
 | Example | Description |
 |---------|-------------|
 | [measure-software-delivery](./measure-software-delivery/) | Link automation costs to verified reviews and merged PRs |
+| [improve-review-workflows](./improve-review-workflows/) | Use review outcomes to refine and evaluate a review skill |
 
 ### Secrets & authentication
 

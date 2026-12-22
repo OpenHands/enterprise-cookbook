@@ -18,7 +18,7 @@ const DOCS_DIR = 'cookbook';
 const EXPANDABLE_LINES = 25;
 const ALERTS = {NOTE: 'Note', TIP: 'Tip', IMPORTANT: 'Info', WARNING: 'Warning', CAUTION: 'Warning'};
 const DIRECTIVES = {tabs: ['Tabs', 'Tab'], steps: ['Steps', 'Step'], cards: null, 'github-only': null};
-const EXAMPLE_KEYS = new Set(['title', 'description', 'category', 'icon']);
+const EXAMPLE_KEYS = new Set(['title', 'description', 'category', 'icon', 'order']);
 
 export class RenderError extends Error {
   constructor(errors) {
@@ -47,6 +47,9 @@ export function loadSite(root) {
     }
     if (meta.category && !categories.includes(meta.category)) {
       errors.push(`${where}: category "${meta.category}" is not one of: ${categories.join(', ')}`);
+    }
+    if (Object.hasOwn(meta, 'order') && !Number.isSafeInteger(meta.order)) {
+      errors.push(`${where}: "order" must be an integer`);
     }
     if (!fs.existsSync(path.join(root, dir, 'README.md'))) errors.push(`${dir}: example.yaml without README.md`);
     examples.set(dir, {slug: dir, ...meta});
@@ -325,7 +328,12 @@ async function assertCompiles(mdx, where) {
 
 function byCategory(site) {
   return site.config.categories
-    .map((c) => ({...c, examples: [...site.examples.values()].filter((e) => e.category === c.name)}))
+    .map((c) => ({
+      ...c,
+      examples: [...site.examples.values()]
+        .filter((e) => e.category === c.name)
+        .sort((a, b) => (a.order ?? 0) - (b.order ?? 0)),
+    }))
     .filter((c) => c.examples.length);
 }
 

@@ -1,0 +1,45 @@
+{
+  "merged_reviews": [
+    {
+      "case": "merged-101",
+      "suggestions": [
+        {"outcome": "incorporated"},
+        {"outcome": "not_actionable", "reason": "repository_convention"}
+      ]
+    },
+    {
+      "case": "merged-102",
+      "suggestions": [
+        {"outcome": "not_incorporated"},
+        {"outcome": "not_actionable", "reason": "repository_convention"},
+        {"outcome": "not_actionable", "reason": "duplicate_feedback"}
+      ]
+    }
+  ],
+  "held_out_reviews": [
+    {
+      "case": "mock-pattern",
+      "expected_blockers": [],
+      "baseline": {"blockers_found": [], "unsupported_comments": 1},
+      "candidate": {"blockers_found": [], "unsupported_comments": 0}
+    },
+    {
+      "case": "missing-regression-test",
+      "expected_blockers": ["missing-error-path-coverage"],
+      "baseline": {
+        "blockers_found": ["missing-error-path-coverage"],
+        "unsupported_comments": 0
+      },
+      "candidate": {
+        "blockers_found": ["missing-error-path-coverage"],
+        "unsupported_comments": 0
+      }
+    },
+    {
+      "case": "clean-pr",
+      "expected_blockers": [],
+      "baseline": {"blockers_found": [], "unsupported_comments": 0},
+      "candidate": {"blockers_found": [], "unsupported_comments": 0}
+    }
+  ]
+}
