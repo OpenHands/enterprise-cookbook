@@ -1,0 +1,4 @@
+run_id,automation_id,automation_name,trigger,start_time,end_time,duration_seconds,status,conversation_id,conversation_url,error,cost,phase,trace_ref
+sample-run-1,sample-implementation,Implementation,event,2026-01-12T09:00:00Z,2026-01-12T09:05:00Z,300,FAILED,sample-conversation-1,,Regression check failed,0.20,,
+sample-run-2,sample-implementation,Implementation,manual,2026-01-12T09:06:00Z,2026-01-12T09:18:00Z,720,COMPLETED,sample-conversation-2,,,0.35,,
+sample-run-3,sample-review,Review,event,2026-01-12T09:21:00Z,2026-01-12T09:25:00Z,240,COMPLETED,sample-conversation-3,,,0.15,,sample-trace-3

@@ -1,0 +1,19 @@
+{
+  "number": 42,
+  "url": "https://github.com/example-org/sample-app/pull/42",
+  "state": "MERGED",
+  "headRefOid": "0123456789abcdef0123456789abcdef01234567",
+  "mergedAt": "2026-01-12T09:42:00Z",
+  "reviews": [
+    {"state": "CHANGES_REQUESTED"},
+    {"state": "APPROVED"}
+  ],
+  "statusCheckRollup": [
+    {
+      "__typename": "CheckRun",
+      "name": "pagination regression",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS"
+    }
+  ]
+}

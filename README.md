@@ -11,6 +11,7 @@ Jump to a section:
 
 - [Sandbox lifecycle](#sandbox-lifecycle)
 - [Conversation monitoring & reacting](#conversation-monitoring--reacting)
+- [Workflow Performance](#workflow-performance)
 - [Secrets & authentication](#secrets--authentication)
 - [Plugins, skills & MCP](#plugins-skills--mcp)
 - [Custom agents & tools](#custom-agents--tools)
@@ -41,6 +42,14 @@ Observe conversations and react to their state.
 | [watch-terminal-state](./watch-terminal-state/) | Deep dive on [react-to-state-websocket](./react-to-state-websocket/): detect a **confirmed terminal `execution_status`** over the WebSocket — handles both event shapes, treats `finished` as advisory (Stop-hook revertible), and uses log-safe first-message auth |
 | [server-info-idle](./server-info-idle/) | Poll `GET /server_info.idle_time` — the **same idle signal `runtime-api` uses to reap sandboxes** — to detect when the workspace has gone quiet (Cloud-first; `--local` fallback) |
 | [finish-callback](./finish-callback/) | Notify an external URL the moment a conversation finishes with a **Stop hook** (push instead of poll); includes a local receiver server to prove the end-to-end flow |
+
+### Workflow Performance
+
+Measure and improve OpenHands workflows.
+
+| Example | Description |
+|---------|-------------|
+| [measure-software-delivery](./measure-software-delivery/) | Link automation costs to verified reviews and merged PRs |
 
 ### Secrets & authentication
 
